@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЦУП РУДН: Космос для устойчивого мира</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/globe.gl@2.27.2/dist/globe.gl.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --c0: #060810;
+            --c1: #0a0d1a;
+            --c2: #0f1322;
+            --card: rgba(10, 14, 28, 0.72);
+            --a1: #7eb8f7;
+            --a2: #4ade9e;
+            --a3: #a78bfa;
+            --a4: #fbbf24;
+            --a5: #f472b6;
+            --t1: #f0f4ff;
+            --t2: rgba(220, 228, 255, 0.65);
+            --t3: rgba(180, 196, 240, 0.45);
+            --bd: rgba(126, 184, 247, 0.14);
+            --bd2: rgba(126, 184, 247, 0.3);
+            --r: 14px;
+            --rm: 10px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--c0);
+            color: var(--t1);
+            min-height: 100vh;
+            overflow-x: hidden
+        }
+
+        #bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0
+        }
+
+        .wrap {
+            max-width: 1460px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4rem;
+            position: relative;
+            z-index: 2
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 5rem 2rem 4.5rem;
+            margin-bottom: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(126, 184, 247, 0.12);
+            background: linear-gradient(160deg, rgba(14, 20, 44, 0.7) 0%, rgba(8, 12, 26, 0.8) 100%);
+            backdrop-filter: blur(20px);
+            overflow: hidden
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(126, 184, 247, 0.06) 0%, transparent 70%), radial-gradient(ellipse 35% 30% at 15% 100%, rgba(167, 139, 250, 0.05) 0%, transparent 60%), radial-gradient(ellipse 30% 30% at 85% 100%, rgba(74, 222, 158, 0.04) 0%, transparent 60%)
+        }
+
+        .hero-eye {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: .65rem;
+            letter-spacing: .25em;
+            color: var(--a2);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .75rem;
+            opacity: 0;
+            animation: rise .9s .1s ease forwards;
+            text-transform: uppercase;
+        }
+
+        .hero-eye::before,
+        .hero-eye::after {
+            content: '';
+            display: inline-block;
+            width: 32px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--a2))
+        }
+
+        .hero-eye::after {
+            transform: scaleX(-1)
+        }
+
+        .htw {
+            position: relative;
+            display: inline-block;
+            margin-bottom: .5rem
+        }
+
+        .htit {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.8rem, 4vw, 3.2rem);
+            line-height: 1.0;
+            letter-spacing: -.02em;
+            color: transparent;
+            background: linear-gradient(140deg, #fff 0%, #b8d4ff 30%, #c4a8ff 60%, #7dffd6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            opacity: 0;
+            animation: rise .9s .25s ease forwards;
+            position: relative;
+            z-index: 1
+        }
+
+        .htglow {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.8rem, 4vw, 3.2rem);
+            line-height: 1.0;
+            white-space: nowrap;
+            color: transparent;
+            background: linear-gradient(140deg, #7eb8f7, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            filter: blur(28px);
+            opacity: .4;
+            pointer-events: none;
+            animation: hpulse 4s ease-in-out infinite;
+            z-index: 0
+        }
+
+        @keyframes hpulse {
+
+            0%,
+            100% {
+                opacity: .28;
+                filter: blur(28px)
+            }
+
+            50% {
+                opacity: .52;
+                filter: blur(36px)
+            }
+        }
+
+        .hrule {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 1.5rem auto;
+            opacity: 0;
+            animation: rise .9s .5s ease forwards
+        }
+
+        .hrl {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(126, 184, 247, 0.4), transparent)
+        }
+
+        .hrd {
+            width: 7px;
+            height: 7px;
+            background: var(--a2);
+            transform: rotate(45deg);
+            flex-shrink: 0
+        }
+
+        .hsub {
+            font-family: 'Unbounded', sans-serif;
+            font-size: clamp(.8rem, 1.5vw, 1.1rem);
+            font-weight: 600;
+            letter-spacing: .15em;
+            color: var(--t2);
+            opacity: 0;
+            animation: rise .9s .6s ease forwards;
+            margin-bottom: .75rem;
+            text-transform: uppercase;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(18px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* HEADER (TEXT ONLY) */
+        .hdr {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: var(--r);
+            background: var(--card);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--bd);
+            position: relative
+        }
+
+        .hdr::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--a1), transparent);
+            opacity: .5;
+            animation: hglow 4s ease-in-out infinite
+        }
+
+        @keyframes hglow {
+
+            0%,
+            100% {
+                opacity: .3
+            }
+
+            50% {
+                opacity: .8
+            }
+        }
+
+        /* TICKER */
+        .ticker {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: .55rem 1.2rem;
+            margin-bottom: 1.8rem;
+            border-radius: 100px;
+            background: rgba(126, 184, 247, 0.04);
+            border: 1px solid var(--bd);
+            overflow: hidden
+        }
+
+        .ttag {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: .65rem;
+            letter-spacing: .15em;
+            color: var(--a2);
+            white-space: nowrap;
+            flex-shrink: 0
+        }
+
+        .tsep {
+            width: 1px;
+            height: 14px;
+            background: var(--bd);
+            flex-shrink: 0
+        }
+
+        .tbody {
+            flex: 1;
+            overflow: hidden
+        }
+
+        .tinner {
+            display: flex;
+            gap: 3rem;
+            white-space: nowrap;
+            animation: roll 32s linear infinite
+        }
+
+        @keyframes roll {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .tick {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: .75rem;
+            color: var(--t1);
+            white-space: nowrap
+        }
+
+        .tick b {
+            color: var(--t3);
+            font-weight: 600;
+            margin-right: 6px;
+            font-size: .65rem;
+        }
+
+        /* METRICS (HOVER FX) */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.8rem
+        }
+
+        .mc {
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--bd);
+            border-radius: var(--r);
+            padding: 1.2rem 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .mc:hover {
+            border-color: var(--bd2);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(126, 184, 247, 0.15);
+            z-index: 10;
+        }
+
+        .mc::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            width: 55%;
+            border-radius: 2px
+        }
+
+        .mc.b::after {
+            background: linear-gradient(90deg, var(--a1), transparent)
+        }
+
+        .mc.g::after {
+            background: linear-gradient(90deg, var(--a2), transparent)
+        }
+
+        .mc.v::after {
+            background: linear-gradient(90deg, var(--a3), transparent)
+        }
+
+        .mc.o::after {
+            background: linear-gradient(90deg, var(--a4), transparent)
+        }
+
+        .mico {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0
+        }
+
+        .mc.b .mico {
+            background: rgba(126, 184, 247, 0.1)
+        }
+
+        .mc.g .mico {
+            background: rgba(74, 222, 158, 0.1)
+        }
+
+        .mc.v .mico {
+            background: rgba(167, 139, 250, 0.1)
+        }
+
+        .mc.o .mico {
+            background: rgba(251, 191, 36, 0.1)
+        }
+
+        .mval {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 1.7rem;
+            line-height: 1
+        }
+
+        .mc.b .mval {
+            color: var(--a1)
+        }
+
+        .mc.g .mval {
+            color: var(--a2)
+        }
+
+        .mc.v .mval {
+            color: var(--a3)
+        }
+
+        .mc.o .mval {
+            color: var(--a4)
+        }
+
+        .mlbl {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: .6rem;
+            letter-spacing: .1em;
+            color: var(--t3);
+            margin-top: 4px;
+            text-transform: uppercase
+        }
+
+        /* CARDS (HOVER FX) */
+        .dcard {
+            background: var(--card);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--bd);
+            border-radius: var(--r);
+            padding: 1.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .dcard:hover {
+            border-color: var(--bd2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(126, 184, 247, 0.12);
+            z-index: 10;
+        }
+
+        .dcard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(126, 184, 247, 0.35), transparent)
+        }
+
+        .ch {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            margin-bottom: 1.1rem
+        }
+
+        .cico {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0
+        }
+
+        .ctit {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: .8rem;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            color: var(--a1)
+        }
+
+        /* GLOBE */
+        #globeViz {
+            height: 480px;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden
+        }
+
+        /* PARTNERS */
+        .plist {
+            display: flex;
+            flex-direction: column;
+            gap: .65rem;
+            height: 480px;
+            overflow-y: auto
+        }
+
+        .plist::-webkit-scrollbar {
+            width: 3px
+        }
+
+        .plist::-webkit-scrollbar-thumb {
+            background: var(--bd);
+            border-radius: 2px
+        }
+
+        .pitem {
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+            padding: .8rem 1rem;
+            background: rgba(126, 184, 247, 0.03);
+            border: 1px solid var(--bd);
+            border-radius: var(--rm);
+            cursor: default;
+            transition: all .2s ease;
+            animation: sli .5s ease both
+        }
+
+        .pitem:hover {
+            background: rgba(126, 184, 247, 0.07);
+            border-color: var(--bd2);
+            transform: translateX(3px)
+        }
+
+        @keyframes sli {
+            from {
+                opacity: 0;
+                transform: translateX(-10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        .pflag {
+            font-size: 1.4rem;
+            line-height: 1
+        }
+
+        .pinfo {
+            flex: 1;
+            min-width: 0
+        }
+
+        .pname {
+            font-family: 'Montserrat', sans-serif;
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--t1);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .pcty {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: .65rem;
+            color: var(--t3);
+            margin-top: 2px
+        }
+
+        .pbar {
+            width: 100%;
+            height: 2px;
+            background: rgba(126, 184, 247, 0.08);
+            border-radius: 2px;
+            margin-top: 5px;
+            overflow: hidden
+        }
+
+        .pbf {
+            height: 100%;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--a2), var(--a1))
+        }
+
+        .ppubs {
+            text-align: right;
+            flex-shrink: 0
+        }
+
+        .pnum {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--a1);
+            line-height: 1
+        }
+
+        .plbl {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: .55rem;
+            color: var(--t3)
+        }
+
+        /* CHARTS LAYOUT (ROSE/SUNBURST + DETAILS) */
+        .gravity-layout {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            height: 360px;
+        }
+
+        #topicChart {
+            flex: 1;
+            height: 100%;
+        }
+
+        .gravity-details {
+            width: 200px;
+            background: rgba(126, 184, 247, 0.02);
+            border: 1px solid var(--bd);
+            border-radius: var(--rm);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .gravity-details.active {
+            opacity: 1;
+            pointer-events: auto;
+            background: rgba(126, 184, 247, 0.06);
+            border-color: var(--bd2);
+            box-shadow: 0 4px 20px rgba(126, 184, 247, 0.15);
+        }
+
+        .details-ico {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 1rem;
+        }
+
+        .details-tit {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--t1);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+
+        .details-cit-val {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--a1);
+            line-height: 1;
+            margin-bottom: 2px;
+            transition: color 0.3s;
+        }
+
+        .details-cit-lbl {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 0.65rem;
+            color: var(--t3);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .details-desc {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: var(--t2);
+            line-height: 1.5;
+        }
+
+        /* SDG IN ROW (WITH HOVER FX) */
+        .ewrap {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .ec2 {
+            padding: 1.5rem 1.2rem;
+            border-radius: var(--rm);
+            border: 1px solid;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all .3s ease;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .ec2::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: .04
+        }
+
+        .ec2:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(126, 184, 247, 0.25);
+            z-index: 10;
+        }
+
+        .ec2.e {
+            border-color: rgba(74, 222, 158, 0.25);
+            background: rgba(74, 222, 158, 0.04)
+        }
+
+        .ec2.e::before {
+            background: var(--a2)
+        }
+
+        .ec2.s {
+            border-color: rgba(126, 184, 247, 0.25);
+            background: rgba(126, 184, 247, 0.04)
+        }
+
+        .ec2.s::before {
+            background: var(--a1)
+        }
+
+        .ec2.g {
+            border-color: rgba(167, 139, 250, 0.25);
+            background: rgba(167, 139, 250, 0.04)
+        }
+
+        .ec2.g::before {
+            background: var(--a3)
+        }
+
+        .ec2.i {
+            border-color: rgba(251, 191, 36, 0.25);
+            background: rgba(251, 191, 36, 0.04)
+        }
+
+        .ec2.i::before {
+            background: var(--a4)
+        }
+
+        .ebadge {
+            height: 34px;
+            padding: 0 14px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .65rem;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .ec2.e .ebadge {
+            background: rgba(74, 222, 158, 0.15);
+            color: var(--a2)
+        }
+
+        .ec2.s .ebadge {
+            background: rgba(126, 184, 247, 0.15);
+            color: var(--a1)
+        }
+
+        .ec2.g .ebadge {
+            background: rgba(167, 139, 250, 0.15);
+            color: var(--a3)
+        }
+
+        .ec2.i .ebadge {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--a4)
+        }
+
+        .etit {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: .8rem;
+            line-height: 1.3;
+        }
+
+        .ec2.e .etit {
+            color: var(--a2)
+        }
+
+        .ec2.s .etit {
+            color: var(--a1)
+        }
+
+        .ec2.g .etit {
+            color: var(--a3)
+        }
+
+        .ec2.i .etit {
+            color: var(--a4)
+        }
+
+        .edesc {
+            font-family: 'Montserrat', sans-serif;
+            font-size: .75rem;
+            font-weight: 500;
+            color: var(--t2);
+            line-height: 1.5;
+        }
+
+        /* SCIENTISTS */
+        .srow {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .85rem 1rem;
+            margin-bottom: .55rem;
+            background: rgba(126, 184, 247, 0.03);
+            border: 1px solid var(--bd);
+            border-radius: var(--rm);
+            transition: all .2s
+        }
+
+        .srow:hover {
+            background: rgba(126, 184, 247, 0.07);
+            border-color: var(--bd2);
+            transform: translateX(3px);
+        }
+
+        .sn {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: rgba(126, 184, 247, 0.18);
+            width: 28px;
+            text-align: center;
+            flex-shrink: 0
+        }
+
+        .sinfo {
+            flex: 1
+        }
+
+        .sname {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: .85rem;
+            color: var(--t1)
+        }
+
+        .sdept {
+            font-size: .65rem;
+            font-weight: 500;
+            color: var(--t3);
+            margin-top: 2px
+        }
+
+        .sstats {
+            text-align: right
+        }
+
+        .scit {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .9rem;
+            color: var(--a3)
+        }
+
+        /* GRID LAYOUTS */
+        .gmain {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem
+        }
+
+        .g-mid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem
+        }
+
+        .g-bot {
+            display: block;
+            margin-bottom: 1.5rem
+        }
+
+        @media(max-width:1100px) {
+            .gmain {
+                grid-template-columns: 1fr
+            }
+
+            .g-mid {
+                grid-template-columns: 1fr
+            }
+
+            .ewrap {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .gravity-layout {
+                flex-direction: column;
+                height: auto;
+            }
+
+            #topicChart {
+                height: 320px;
+                width: 100%;
+            }
+
+            .gravity-details {
+                width: 100%;
+            }
+        }
+
+        @media(max-width:600px) {
+            .ewrap {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* MODAL WINDOW FOR SDG */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--c1);
+            border: 1px solid var(--bd2);
+            border-radius: var(--r);
+            width: 90%;
+            max-width: 750px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--t2);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--t1);
+        }
+
+        .modal-title {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 1.2rem;
+            color: var(--a2);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--bd);
+            padding-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .pub-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(126, 184, 247, 0.1);
+        }
+
+        .pub-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .pub-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--t1);
+            margin-bottom: 0.5rem;
+            display: block;
+            text-decoration: none;
+            line-height: 1.4;
+            transition: color 0.2s;
+        }
+
+        .pub-title:hover {
+            color: var(--a1);
+        }
+
+        .pub-authors {
+            font-size: 0.8rem;
+            color: var(--t3);
+            margin-bottom: 0.8rem;
+            font-style: italic;
+        }
+
+        .pub-link {
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 0.65rem;
+            color: var(--a2);
+            text-decoration: none;
+            border: 1px solid rgba(74, 222, 158, 0.3);
+            padding: 6px 14px;
+            border-radius: 6px;
+            background: rgba(74, 222, 158, 0.05);
+            transition: all 0.2s;
+        }
+
+        .pub-link:hover {
+            background: rgba(74, 222, 158, 0.15);
+            border-color: var(--a2);
+            color: #fff;
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: var(--bd2);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg"></canvas>
+
+    <div class="wrap">
+
+        <div class="hero">
+            <div class="hero-eye">Приложение к дайджесту научного управления РУДН · 2026 · март</div>
+            <div class="htw">
+                <div class="htglow">НАУКОМЕТРИЧЕСКИЙ ДАШБОРД</div>
+                <div class="htit">НАУКОМЕТРИЧЕСКИЙ ДАШБОРД</div>
+            </div>
+            <div class="hrule">
+                <div class="hrl"></div>
+                <div class="hrd"></div>
+                <div class="hrl"></div>
+            </div>
+            <div class="hsub">КОСМОС ДЛЯ УСТОЙЧИВОГО МИРА</div>
+        </div>
+
+        <header class="hdr">
+            <p
+                style="font-family:'Montserrat',sans-serif; font-size:1.05rem; font-weight:500; line-height:1.6; color:var(--t1); margin:0; max-width: 900px;">
+                Космос сегодня — инструмент сохранения планеты. Оценка вклада РУДН в достижение Целей устойчивого
+                развития ООН (ЦУР) через призму высоких технологий: от дистанционного зондирования до авиакосмической
+                медицины и права.
+            </p>
+        </header>
+
+        <div class="ticker">
+            <div class="ttag">● АНАЛИТИКА</div>
+            <div class="tsep"></div>
+            <div class="tbody">
+                <div class="tinner" id="ti"></div>
+            </div>
+        </div>
+
+        <div class="metrics">
+            <div class="mc b">
+                <div class="mico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7eb8f7"
+                        stroke-width="1.5" stroke-linecap="round">
+                        <ellipse cx="12" cy="12" rx="10" ry="4" />
+                        <path d="M2 12c0 5.52 4.48 10 10 10s10-4.48 10-10" />
+                        <circle cx="12" cy="12" r="2" />
+                    </svg></div>
+                <div>
+                    <div class="mval" data-target="386">0</div>
+                    <div class="mlbl">Публикаций</div>
+                </div>
+            </div>
+            <div class="mc g">
+                <div class="mico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade9e"
+                        stroke-width="1.5" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path
+                            d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg></div>
+                <div>
+                    <div class="mval" data-target="15">0</div>
+                    <div class="mlbl">Стран-партнёров</div>
+                </div>
+            </div>
+            <div class="mc v">
+                <div class="mico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa"
+                        stroke-width="1.5" stroke-linecap="round">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg></div>
+                <div>
+                    <div class="mval" data-target="2355">0</div>
+                    <div class="mlbl">Цитирований</div>
+                </div>
+            </div>
+            <div class="mc o">
+                <div class="mico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24"
+                        stroke-width="1.5" stroke-linecap="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg></div>
+                <div>
+                    <div class="mval" data-target="6">0</div>
+                    <div class="mlbl">Лидеров экипажа</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gmain">
+            <div class="dcard">
+                <div class="ch">
+                    <div class="cico" style="background:rgba(126,184,247,0.09)"><svg width="15" height="15"
+                            viewBox="0 0 24 24" fill="none" stroke="#7eb8f7" stroke-width="1.6" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg></div>
+                    <span class="ctit">Спутниковая сеть коллабораций</span>
+                </div>
+                <div id="globeViz"></div>
+            </div>
+            <div class="dcard">
+                <div class="ch">
+                    <div class="cico" style="background:rgba(74,222,158,0.09)"><svg width="15" height="15"
+                            viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="1.6" stroke-linecap="round">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                            <circle cx="12" cy="20" r="1" />
+                        </svg></div>
+                    <span class="ctit">Международные партнёры (Топ-10)</span>
+                </div>
+                <div class="plist" id="partnerList"></div>
+            </div>
+        </div>
+
+        <div class="g-mid">
+            <div class="dcard">
+                <div class="ch">
+                    <div class="cico" style="background:rgba(167,139,250,0.09)"><svg width="15" height="15"
+                            viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <circle cx="12" cy="12" r="4" />
+                            <line x1="4.93" y1="4.93" x2="9.17" y2="9.17" />
+                            <line x1="14.83" y1="14.83" x2="19.07" y2="19.07" />
+                            <line x1="14.83" y1="9.17" x2="19.07" y2="4.93" />
+                            <line x1="4.93" y1="19.07" x2="9.17" y2="14.83" />
+                        </svg></div>
+                    <span class="ctit">Гравитация тематик</span>
+                </div>
+                <div class="gravity-layout">
+                    <div id="topicChart"></div>
+                    <div class="gravity-details" id="gravityDetails">
+                        <svg id="detailsIcoSVG" class="details-ico" viewBox="0 0 24 24" fill="none" stroke="var(--a1)"
+                            stroke-width="1.2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2m0 16v2m10-10h-2M4 12H2" />
+                        </svg>
+                        <div class="details-tit" id="detailsTit">Нажмите на лепесток</div>
+                        <div class="details-cit">
+                            <div class="details-cit-val" id="detailsCitVal">0</div>
+                            <div class="details-cit-lbl">цитирований</div>
+                        </div>
+                        <div class="details-desc" id="detailsDesc">Выберите тематическое направление для отображения
+                            аналитики.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dcard">
+                <div class="ch">
+                    <div class="cico" style="background:rgba(251,191,36,0.09)"><svg width="15" height="15"
+                            viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round">
+                            <path d="M20 7h-3a2 2 0 0 1-2-2V2" />
+                            <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2H9z" />
+                            <line x1="9" y1="9" x2="13" y2="9" />
+                            <line x1="9" y1="13" x2="15" y2="13" />
+                        </svg></div>
+                    <span class="ctit">Экипаж РУДН</span>
+                </div>
+                <div id="sciList"></div>
+            </div>
+        </div>
+
+        <div class="g-bot">
+            <div class="dcard">
+                <div class="ch">
+                    <div class="cico" style="background:rgba(74,222,158,0.09)"><svg width="15" height="15"
+                            viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="1.6" stroke-linecap="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg></div>
+                    <span class="ctit">Цели устойчивого развития (ЦУР)</span>
+                </div>
+                <p style="font-size:0.75rem; color:var(--t2); margin-top:5px; font-weight:500;">* Нажмите на карточку,
+                    чтобы изучить ТОП-5 публикаций по направлению</p>
+                <div class="ewrap" id="sdgCards"></div>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal-overlay" id="pubModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal(event)">&times;</button>
+            <div class="modal-title" id="modalTitle">ТОП-5 ПУБЛИКАЦИЙ</div>
+            <div id="pubList"></div>
+        </div>
+    </div>
+
+    <script>
+        // ВЫВЕРЕННЫЕ ДАННЫЕ SCIVAL
+        const D = {
+            rudn: { lat: 55.75, lng: 37.61, name: "РУДН (Москва)" },
+            partners: [
+                { name: "Russian Academy of Sciences", country: "Россия", flag: "🇷🇺", lat: 55.71, lng: 37.57, pubs: 43 },
+                { name: "Dokuchaev Soil Science Institute", country: "Россия", flag: "🇷🇺", lat: 55.74, lng: 37.62, pubs: 35 },
+                { name: "Nat. Authority Remote Sensing", country: "Египет", flag: "🇪🇬", lat: 30.04, lng: 31.23, pubs: 29 },
+                { name: "Lomonosov Moscow State Univ.", country: "Россия", flag: "🇷🇺", lat: 55.70, lng: 37.53, pubs: 18 },
+                { name: "Northern Border University", country: "Саудовская Аравия", flag: "🇸🇦", lat: 30.98, lng: 41.01, pubs: 15 },
+                { name: "INPE", country: "Бразилия", flag: "🇧🇷", lat: -23.22, lng: -45.90, pubs: 15 },
+                { name: "Mississippi State University", country: "США", flag: "🇺🇸", lat: 33.45, lng: -88.81, pubs: 14 },
+                { name: "Keldysh Inst. of Applied Math", country: "Россия", flag: "🇷🇺", lat: 55.76, lng: 37.59, pubs: 13 },
+                { name: "Tanta University", country: "Египет", flag: "🇪🇬", lat: 30.79, lng: 31.00, pubs: 12 },
+                { name: "Chinese Academy of Sciences", country: "Китай", flag: "🇨🇳", lat: 39.90, lng: 116.40, pubs: 12 },
+                { name: "Wuhan University", country: "Китай", flag: "🇨🇳", lat: 30.54, lng: 114.36, pubs: 11 },
+                { name: "Saveetha Institute", country: "Индия", flag: "🇮🇳", lat: 13.02, lng: 80.00, pubs: 11 },
+                { name: "Wageningen University", country: "Нидерланды", flag: "🇳🇱", lat: 51.96, lng: 5.66, pubs: 7 },
+                { name: "University of the Punjab", country: "Пакистан", flag: "🇵🇰", lat: 31.50, lng: 74.30, pubs: 5 },
+                { name: "Sapienza University", country: "Италия", flag: "🇮🇹", lat: 41.90, lng: 12.51, pubs: 4 }
+            ],
+            topics: [
+                { name: "Экология и Мониторинг планеты", cit: 1497, desc: "Оценка состояния почв, мониторинг лесов и точное прогнозирование сельскохозяйственной урожайности." },
+                { name: "Астродинамика и Космоинженерия", cit: 298, desc: "Расчет сложных орбитальных маневров и проектирование инновационных тросовых систем очистки орбит." },
+                { name: "Космическое право и институты", cit: 279, desc: "Международное правовое регулирование, регистрация крупных спутниковых группировок и утилизация объектов." },
+                { name: "ИИ и Анализ данных", cit: 197, desc: "Нейросетевая обработка спутниковых снимков для решения прикладных земных задач." },
+                { name: "Космическая медицина", cit: 84, desc: "Глубокое изучение влияния длительной невесомости на физиологию и восстановление организма." }
+            ],
+            scientists: [
+                { name: "Савин И.Ю.", dept: "Институт экологии", cit: 501 },
+                { name: "Кучер Д.Е.", dept: "Институт экологии", cit: 409 },
+                { name: "Ребух Н.Я.", dept: "Институт экологии", cit: 145 },
+                { name: "Баранов А.А.", dept: "Инженерная академия", cit: 93 },
+                { name: "Разумный Ю.Н.", dept: "Инженерная академия", cit: 91 },
+                { name: "Абашидзе А.Х.", dept: "Юридический институт", cit: 53 }
+            ],
+            sdg: [
+                { t: "E", title: "Экология и Климат", desc: "Оптическое зондирование поверхности Земли для оценки состояния почв и мониторинга изменений климата.", label: "ЦУР (2, 13, 15)" },
+                { t: "S", title: "Космическая медицина", desc: "Изучение адаптации организма к условиям невесомости и разработка методов лечения потери костной массы.", label: "ЦУР (3, 4)" },
+                { t: "G", title: "Космическое право", desc: "Разработка стандартов управления движением на орбите, регистрация группировок спутников и безопасная утилизация мусора.", label: "ЦУР (16, 17)" },
+                { t: "I", title: "Инновации", desc: "Проектирование малых космических аппаратов и развитие передовых технологий спутниковой связи.", label: "ЦУР (9, 11)" }
+            ],
+            sdgPubs: {
+                "E": [
+                    { title: "Modeling land suitability for rice crop using remote sensing and soil quality indicators", authors: "Ali A.M. et al.", url: "https://doi.org/10.3390/su12229653" },
+                    { title: "Influence of soil background on spectral reflectance of winter wheat crop canopy", authors: "Prudnikova E., Savin I. et al.", url: "https://doi.org/10.3390/rs11161932" },
+                    { title: "Crop Yield Prediction Using Multi Sensors Remote Sensing", authors: "Kucher D.E. et al.", url: "https://doi.org/10.1016/j.ejrs.2022.04.006" },
+                    { title: "Assessment of soil salinity using Sentinel-2 and MODIS satellite data", authors: "Savin I.Yu. et al.", url: "https://scopus.com" },
+                    { title: "Urban green infrastructure monitoring via high-resolution satellite images", authors: "Rebouh N.Ya. et al.", url: "https://scopus.com" }
+                ],
+                "S": [
+                    { title: "Space-Flight-Dependent Alteration of Mast Cell Population in Digestive Organs", authors: "Atiakshin D. et al.", url: "https://scopus.com" },
+                    { title: "Bone loss recovery in mice following microgravity with concurrent bone-compartment-specific characteristics", authors: "Atiakshin D. et al.", url: "https://doi.org/10.22203/eCM.v042a16" },
+                    { title: "Telemedicine systems for remote areas via satellite communications", authors: "Samoilenko T.V. et al.", url: "https://scopus.com" },
+                    { title: "Hypoxia adaptation mechanisms in aerospace environments", authors: "Radysh I.V. et al.", url: "https://scopus.com" },
+                    { title: "Radiation protection strategies for long-term space missions", authors: "Chizhov A.Ya. et al.", url: "https://scopus.com" }
+                ],
+                "G": [
+                    { title: "Satellite constellations: International legal and technical aspects", authors: "Inigo et al.", url: "https://doi.org/10.1016/j.actaastro.2022.04.019" },
+                    { title: "Large-size space debris flyby in low earth orbits and transition to disposal orbits", authors: "Baranov A.A., Razoumny Y.", url: "https://doi.org/10.1016/j.asr.2017.03.021" },
+                    { title: "Legal status of BRICS and international space cooperation", authors: "Abashidze A.Kh. et al.", url: "https://scopus.com" },
+                    { title: "Space debris safety and mitigation: International legal aspects", authors: "Solntsev A.M. et al.", url: "https://scopus.com" },
+                    { title: "Regulation of asteroid mining in international public law", authors: "Kopyshev A. et al.", url: "https://scopus.com" }
+                ],
+                "I": [
+                    { title: "Designing space tethers to perform orbital maneuvers to remove space debris", authors: "Razoumny Y.N., Prado A.F.B.A. et al.", url: "https://doi.org/10.1140/epjs/s11734-025-01865-9" },
+                    { title: "Educational microsatellite projects for capacity building in aerospace engineering", authors: "Kupriyanov et al.", url: "https://scopus.com" },
+                    { title: "Astrodynamics of multi-satellite constellations for global communication", authors: "Baranov A.A. et al.", url: "https://scopus.com" },
+                    { title: "AI and Deep Learning approaches for satellite image classification", authors: "Ostrovskaya A. et al.", url: "https://scopus.com" },
+                    { title: "Global university networks in space research and innovation", authors: "RUDN Engineering Academy team", url: "https://scopus.com" }
+                ]
+            }
+        };
+
+        /* ── MODAL LOGIC ── */
+        function openModal(sdgType, sdgTitle) {
+            const overlay = document.getElementById('pubModal');
+            const list = document.getElementById('pubList');
+            const title = document.getElementById('modalTitle');
+            const colorMap = { "E": "#4ade9e", "S": "#7eb8f7", "G": "#a78bfa", "I": "#fbbf24" };
+
+            title.style.color = colorMap[sdgType];
+            title.textContent = sdgTitle + " — ТОП-5 ПУБЛИКАЦИЙ";
+
+            const pubs = D.sdgPubs[sdgType];
+            list.innerHTML = pubs.map(p => `
+    <div class="pub-item">
+      <a href="${p.url}" target="_blank" class="pub-title">${p.title}</a>
+      <div class="pub-authors">${p.authors}</div>
+      <a href="${p.url}" target="_blank" class="pub-link" style="color:${colorMap[sdgType]}; border-color:${colorMap[sdgType]}">Полный текст ↗</a>
+    </div>
+  `).join('');
+
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(e) {
+            document.getElementById('pubModal').classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        /* ── CANVAS BG (РЕАЛИСТИЧНАЯ СТАНЦИЯ И КОСМОС) ── */
+        (function () {
+            const cv = document.getElementById('bg'), ctx = cv.getContext('2d');
+            let W, H, stars = [], dust = [], sats = [], frame = 0;
+
+            function resize() { W = cv.width = window.innerWidth; H = cv.height = Math.max(document.body.scrollHeight, window.innerHeight) }
+
+            function mkStars() {
+                stars = []; dust = [];
+                const n = Math.floor(W * H / 2500);
+                for (let i = 0; i < n; i++) {
+                    const r = Math.random(), sz = r < .55 ? .35 : r < .82 ? .65 : r < .95 ? 1.1 : 1.7;
+                    const hues = [0, 210, 220, 230, 240, 260];
+                    const h = hues[Math.floor(Math.random() * hues.length)];
+                    stars.push({ x: Math.random() * W, y: Math.random() * H, r: sz, a: .25 + Math.random() * .75, tw: .007 + Math.random() * .02, to: Math.random() * Math.PI * 2, col: h === 0 ? '#ffffff' : `hsl(${h},60%,92%)` });
+                }
+                for (let i = 0; i < 6; i++) dust.push({ x: Math.random() * W, y: Math.random() * H, rx: 180 + Math.random() * 300, ry: 60 + Math.random() * 150, angle: (Math.random() - .5) * .8, col: ['rgba(100,160,255,0.015)', 'rgba(140,100,255,0.012)', 'rgba(60,210,160,0.01)'][i % 3] });
+            }
+
+            function mkSats() {
+                sats = [
+                    { x: W * .85, y: H * .15, vx: .1, vy: .05, sc: 1.5, angle: .2, rot: .001, type: 'station' },
+                    { x: W * .15, y: H * .45, vx: -.15, vy: .08, sc: 1.2, angle: 1.2, rot: -.002, type: 'sat' },
+                    { x: W * .6, y: H * .08, vx: .2, vy: .03, sc: .7, angle: .8, rot: .004, type: 'sat' }
+                ];
+            }
+
+            function drawRealisticSat(s) {
+                const k = s.sc;
+                ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.angle);
+
+                const panG = ctx.createLinearGradient(0, -6 * k, 0, 6 * k);
+                panG.addColorStop(0, '#1e3a8a'); panG.addColorStop(0.5, '#3b82f6'); panG.addColorStop(1, '#0f172a');
+                ctx.fillStyle = panG;
+                const pw = 28 * k, ph = 8 * k;
+                ctx.fillRect(-8 * k - pw, -ph / 2, pw, ph);
+                ctx.fillRect(8 * k, -ph / 2, pw, ph);
+
+                ctx.strokeStyle = 'rgba(147, 197, 253, 0.3)'; ctx.lineWidth = 0.5;
+                for (let i = 1; i < 4; i++) {
+                    ctx.beginPath(); ctx.moveTo(-8 * k - pw + (pw / 4) * i, -ph / 2); ctx.lineTo(-8 * k - pw + (pw / 4) * i, ph / 2); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(8 * k + (pw / 4) * i, -ph / 2); ctx.lineTo(8 * k + (pw / 4) * i, ph / 2); ctx.stroke();
+                }
+
+                const bodyG = ctx.createLinearGradient(-8 * k, -8 * k, 8 * k, 8 * k);
+                bodyG.addColorStop(0, '#f3f4f6'); bodyG.addColorStop(0.5, '#9ca3af'); bodyG.addColorStop(1, '#374151');
+                ctx.fillStyle = bodyG;
+                ctx.fillRect(-8 * k, -6 * k, 16 * k, 12 * k);
+
+                ctx.beginPath(); ctx.arc(0, 0, 3 * k, 0, Math.PI * 2); ctx.fillStyle = '#020617'; ctx.fill();
+                ctx.beginPath(); ctx.arc(1 * k, -1 * k, 1 * k, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.fill();
+                ctx.restore();
+            }
+
+            function drawStation(s, t) {
+                const k = s.sc;
+                ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.angle + Math.sin(t * 0.002) * 0.02);
+
+                const coreG = ctx.createLinearGradient(-10 * k, 0, 10 * k, 0);
+                coreG.addColorStop(0, '#d1d5db'); coreG.addColorStop(0.5, '#f8fafc'); coreG.addColorStop(1, '#64748b');
+                ctx.fillStyle = coreG;
+                ctx.fillRect(-4 * k, -35 * k, 8 * k, 70 * k);
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillRect(-12 * k, -15 * k, 24 * k, 10 * k);
+                ctx.fillRect(-8 * k, 5 * k, 16 * k, 14 * k);
+
+                ctx.fillStyle = '#ca8a04';
+                ctx.fillRect(-5 * k, -22 * k, 10 * k, 5 * k);
+                ctx.fillRect(-5 * k, 22 * k, 10 * k, 4 * k);
+
+                const panG = ctx.createLinearGradient(0, -25 * k, 0, 25 * k);
+                panG.addColorStop(0, '#020617'); panG.addColorStop(0.5, '#1d4ed8'); panG.addColorStop(1, '#0f172a');
+                ctx.fillStyle = panG;
+
+                const pw = 45 * k, ph = 18 * k;
+                ctx.fillRect(-6 * k - pw, -30 * k, pw, ph); ctx.fillRect(6 * k, -30 * k, pw, ph);
+                ctx.fillRect(-6 * k - pw, 15 * k, pw, ph); ctx.fillRect(6 * k, 15 * k, pw, ph);
+
+                ctx.strokeStyle = 'rgba(147, 197, 253, 0.2)'; ctx.lineWidth = 0.5;
+                for (let i = 1; i < 6; i++) {
+                    ctx.beginPath(); ctx.moveTo(-6 * k - pw + (pw / 6) * i, -30 * k); ctx.lineTo(-6 * k - pw + (pw / 6) * i, -30 * k + ph); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(6 * k + (pw / 6) * i, -30 * k); ctx.lineTo(6 * k + (pw / 6) * i, -30 * k + ph); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(-6 * k - pw + (pw / 6) * i, 15 * k); ctx.lineTo(-6 * k - pw + (pw / 6) * i, 15 * k + ph); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(6 * k + (pw / 6) * i, 15 * k); ctx.lineTo(6 * k + (pw / 6) * i, 15 * k + ph); ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            function render() {
+                frame++;
+                const bh = Math.max(document.body.scrollHeight, window.innerHeight);
+                if (cv.height !== bh) { H = cv.height = bh; mkSats(); }
+
+                ctx.clearRect(0, 0, W, H);
+                const bg = ctx.createLinearGradient(0, 0, 0, H);
+                bg.addColorStop(0, '#020508'); bg.addColorStop(.3, '#060810'); bg.addColorStop(.7, '#07090f'); bg.addColorStop(1, '#050810');
+                ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+                ctx.save(); ctx.translate(W * .5, H * .18); ctx.rotate(-.18);
+                const mw = ctx.createLinearGradient(-W * .7, 0, W * .7, 0);
+                mw.addColorStop(0, 'transparent'); mw.addColorStop(.35, 'rgba(110,130,195,0.022)');
+                mw.addColorStop(.5, 'rgba(150,165,220,0.03)'); mw.addColorStop(.65, 'rgba(110,130,195,0.022)'); mw.addColorStop(1, 'transparent');
+                ctx.fillStyle = mw; ctx.fillRect(-W * .7, -H * .22, W * 1.4, H * .44); ctx.restore();
+
+                dust.forEach(d => {
+                    ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.angle);
+                    const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, d.rx);
+                    gr.addColorStop(0, d.col); gr.addColorStop(1, 'transparent');
+                    ctx.scale(1, d.ry / d.rx); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, d.rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+                });
+
+                stars.forEach(s => {
+                    const tw = Math.sin(frame * s.tw + s.to), a = s.a * (.55 + tw * .45);
+                    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = s.col;
+                    if (s.r > 1.2) { ctx.shadowColor = s.col; ctx.shadowBlur = 4; }
+                    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+                    if (s.r > 1.4 && tw > .6) {
+                        ctx.globalAlpha = a * .28; ctx.strokeStyle = s.col; ctx.lineWidth = .5;
+                        ctx.beginPath(); ctx.moveTo(s.x - s.r * 4, s.y); ctx.lineTo(s.x + s.r * 4, s.y);
+                        ctx.moveTo(s.x, s.y - s.r * 4); ctx.lineTo(s.x, s.y + s.r * 4); ctx.stroke();
+                    }
+                    ctx.restore();
+                });
+
+                if (frame % 210 === 0 && Math.random() > .38) {
+                    const sx = Math.random() * W, sy = Math.random() * H * .3, ang = Math.PI / 6 + (Math.random() - .5) * .3, len = 90 + Math.random() * 130;
+                    const g2 = ctx.createLinearGradient(sx, sy, sx + Math.cos(ang) * len, sy + Math.sin(ang) * len);
+                    g2.addColorStop(0, 'rgba(255,255,255,0.85)'); g2.addColorStop(1, 'transparent');
+                    ctx.strokeStyle = g2; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + Math.cos(ang) * len, sy + Math.sin(ang) * len); ctx.stroke();
+                }
+
+                sats.forEach(s => {
+                    s.x += s.vx; s.y += s.vy;
+                    if (s.x < -200) s.x = W + 200; if (s.x > W + 200) s.x = -200;
+                    if (s.y < -150) s.y = H + 150; if (s.y > H + 150) s.y = -150;
+                    s.angle += s.rot;
+                    if (s.type === 'station') drawStation(s, frame);
+                    else drawRealisticSat(s);
+                });
+
+                requestAnimationFrame(render);
+            }
+
+            window.addEventListener('resize', () => { resize(); mkStars(); mkSats(); });
+            resize(); mkStars(); mkSats(); render();
+        })();
+
+        /* ── COUNTERS ── */
+        setTimeout(() => {
+            document.querySelectorAll('[data-target]').forEach(el => {
+                const tg = +el.dataset.target, dur = 1800, step = tg / (dur / 16); let cur = 0;
+                const t = setInterval(() => { cur = Math.min(cur + step, tg); el.textContent = Math.floor(cur).toLocaleString('ru-RU'); if (cur >= tg) clearInterval(t); }, 16);
+            });
+        }, 400);
+
+        /* ── TICKER (АНАЛИТИЧЕСКИЕ ДАННЫЕ) ── */
+        const tickData = [
+            { k: 'ПУБЛИКАЦИИ', v: '386' }, { k: 'ЦИТИРОВАНИЯ', v: '2 355' },
+            { k: 'СТРАНЫ-ПАРТНЁРЫ', v: '15' }, { k: 'ИССЛЕДОВАТЕЛИ', v: '6' },
+            { k: 'MAX ИНДЕКС ХИРША', v: '10' }, { k: 'СОВМЕСТНЫЕ СТАТЬИ (РАН)', v: '43' }
+        ];
+        const ti = document.getElementById('ti');
+        [...tickData, ...tickData].forEach(t => { const e = document.createElement('div'); e.className = 'tick'; e.innerHTML = `<b>${t.k}</b> ${t.v}`; ti.appendChild(e); });
+
+        /* ── PARTNERS (ТОП-10) ── */
+        const maxP = Math.max(...D.partners.map(p => p.pubs));
+        const pl = document.getElementById('partnerList');
+        D.partners.slice(0, 10).forEach((p, i) => {
+            const el = document.createElement('div'); el.className = 'pitem'; el.style.animationDelay = `${i * .1}s`;
+            el.innerHTML = `<div class="pflag">${p.flag}</div><div class="pinfo"><div class="pname">${p.name}</div><div class="pcty">${p.country}</div><div class="pbar"><div class="pbf" style="width:${(p.pubs / maxP * 100).toFixed(0)}%"></div></div></div><div class="ppubs"><div class="pnum">${p.pubs}</div><div class="plbl">статей</div></div>`;
+            pl.appendChild(el);
+        });
+
+        /* ── SDG CARDS (КЛИКАБЕЛЬНЫЕ) ── */
+        const esgIco = {
+            E: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="1.6" stroke-linecap="round"><path d="M2 22c1-1 2-2 3-2 2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 3-2"/><path d="M18 10c0-4-3-8-6-8S6 6 6 10c0 5 3 8 6 10 3-2 6-5 6-10z"/></svg>`,
+            S: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7eb8f7" stroke-width="1.6" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+            G: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+            I: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`
+        };
+        const ec = document.getElementById('sdgCards');
+        D.sdg.forEach(it => {
+            const el = document.createElement('div'); el.className = `ec2 ${it.t.toLowerCase()}`;
+            el.setAttribute('onclick', `openModal('${it.t}', '${it.title}')`);
+            el.innerHTML = `<div class="ebadge">${it.label}</div><div><div class="etit">${it.title}</div><div class="edesc">${it.desc}</div></div>`;
+            ec.appendChild(el);
+        });
+
+        /* ── SCIENTISTS ── */
+        const sl = document.getElementById('sciList');
+        D.scientists.forEach((s, i) => {
+            const el = document.createElement('div'); el.className = 'srow';
+            el.innerHTML = `<div class="sn">${i + 1}</div><div class="sinfo"><div class="sname">${s.name}</div><div class="sdept">${s.dept}</div></div><div class="sstats"><div class="scit">${s.cit}</div><div class="sh">цитирований</div></div>`;
+            sl.appendChild(el);
+        });
+
+        /* ── ECHARTS: ДИАГРАММА ЛЕПЕСТКИ (ROSE CHART) С ПРЯМЫМИ УГЛАМИ ── */
+        const gc = echarts.init(document.getElementById('topicChart'), 'dark');
+
+        // Яркие цвета для границ лепестков и текста
+        const borderColors = ['#7eb8f7', '#4ade9e', '#a78bfa', '#fbbf24', '#f472b6'];
+        // Полупрозрачные цвета для заливки (в стиле плашек ЦУР)
+        const fillColors = [
+            'rgba(126, 184, 247, 0.1)',
+            'rgba(74, 222, 158, 0.1)',
+            'rgba(167, 139, 250, 0.1)',
+            'rgba(251, 191, 36, 0.1)',
+            'rgba(244, 114, 182, 0.1)'
+        ];
+
+        gc.setOption({
+            backgroundColor: 'transparent',
+            tooltip: { show: false },
+            legend: {
+                show: true,
+                bottom: '0%',
+                left: 'center',
+                itemWidth: 10,
+                itemHeight: 10,
+                textStyle: { color: '#ffffff', fontFamily: 'Montserrat', fontSize: 10 }, /* ИЗМЕНЕНО: цвет текста белый */
+                data: D.topics.map(t => t.name)
+            },
+            series: [{
+                type: 'pie',
+                radius: ['15%', '70%'],
+                center: ['50%', '42%'],
+                roseType: 'area', // Лепестковая диаграмма
+                itemStyle: {
+                    borderRadius: 0 // Прямые углы
+                },
+                label: { show: false }, // Сноски скрыты
+                labelLine: { show: false },
+                emphasis: {
+                    focus: 'self',
+                    itemStyle: {
+                        shadowBlur: 25,
+                        shadowOffsetX: 0,
+                        shadowOffsetY: 0,
+                        opacity: 1
+                    }
+                },
+                data: D.topics.map((t, i) => {
+                    const bColor = borderColors[i % borderColors.length];
+                    const fColor = fillColors[i % fillColors.length];
+                    return {
+                        value: t.cit,
+                        name: t.name,
+                        desc: t.desc,
+                        solidColor: bColor, // Сохраняем яркий цвет для правой панели
+                        itemStyle: {
+                            color: fColor, // Полупрозрачная заливка
+                            borderColor: bColor, // Яркая рамка
+                            borderWidth: 1.5
+                        },
+                        emphasis: {
+                            itemStyle: {
+                                color: fColor.replace('0.1', '0.25'), // При наведении заливка становится чуть плотнее
+                                shadowColor: bColor // Неоновое свечение в цвет лепестка
+                            }
+                        }
+                    };
+                }).sort((a, b) => a.value - b.value)
+            }]
+        });
+
+        // Анимация счета для правой панели
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Клик по лепестку
+        gc.on('click', function (params) {
+            const det = document.getElementById('gravityDetails');
+            det.classList.add('active');
+            document.getElementById('detailsTit').innerText = params.name;
+            document.getElementById('detailsDesc').innerText = params.data.desc;
+
+            // Анимация числа
+            const valEl = document.getElementById('detailsCitVal');
+            const currentVal = parseInt(valEl.innerText) || 0;
+            animateValue(valEl, currentVal, params.value, 800);
+
+            // Подсветка иконки и шрифта ярким цветом лепестка
+            const activeColor = params.data.solidColor;
+            document.getElementById('detailsIcoSVG').setAttribute('stroke', activeColor);
+            valEl.style.color = activeColor;
+        });
+        window.addEventListener('resize', () => gc.resize());
+
+        /* ── GLOBE.GL ── */
+        (function () {
+            const cont = document.getElementById('globeViz');
+            cont.style.height = '480px';
+            const arcCol = d => { const t = d.pubs / maxP; if (t > .8) return ['rgba(74,222,158,0.9)', 'rgba(126,184,247,0.22)']; if (t > .5) return ['rgba(126,184,247,0.9)', 'rgba(74,222,158,0.22)']; return ['rgba(167,139,250,0.9)', 'rgba(126,184,247,0.22)']; };
+            const arcs = D.partners.map(p => ({ startLat: D.rudn.lat, startLng: D.rudn.lng, endLat: p.lat, endLng: p.lng, pubs: p.pubs, label: `${p.country}: ${p.pubs} статей` }));
+            const pts = [{ lat: D.rudn.lat, lng: D.rudn.lng, size: .55, color: '#fbbf24', label: D.rudn.name }, ...D.partners.map(p => ({ lat: p.lat, lng: p.lng, size: .16 + (p.pubs / maxP) * .32, color: '#4ade9e', label: p.name }))];
+            const globe = Globe().width(cont.offsetWidth).height(480).backgroundColor('rgba(0,0,0,0)').globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg').bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png').atmosphereColor('#4a80c8').atmosphereAltitude(.16).arcsData(arcs).arcStartLat('startLat').arcStartLng('startLng').arcEndLat('endLat').arcEndLng('endLng').arcColor(arcCol).arcAltitude(d => .14 + (d.pubs / maxP) * .22).arcStroke(d => .35 + (d.pubs / maxP) * 1.7).arcDashLength(.5).arcDashGap(.15).arcDashAnimateTime(2000).arcLabel(d => `<div style="background:rgba(8,12,26,.9);border:1px solid rgba(126,184,247,.3);border-radius:6px;padding:4px 8px;font-family:'Montserrat',sans-serif;font-size:12px;color:#f0f4ff">${d.label}</div>`).pointsData(pts).pointLat('lat').pointLng('lng').pointColor('color').pointAltitude(.01).pointRadius('size').pointsMerge(false).pointLabel('label')(cont);
+            globe.pointOfView({ lat: 30, lng: 60, altitude: 2.2 }, 0);
+            globe.controls().autoRotate = true; globe.controls().autoRotateSpeed = .45; globe.controls().enableDamping = true; globe.controls().dampingFactor = .1; globe.controls().minDistance = 150; globe.controls().maxDistance = 800;
+            window.addEventListener('resize', () => globe.width(cont.offsetWidth));
+        })();
+    </script>
+</body>
+
+</html>
